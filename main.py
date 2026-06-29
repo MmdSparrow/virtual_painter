@@ -15,7 +15,7 @@ while cap.isOpened():
     time_end = time.time()
     fps = 1 / (time_end - time_start)
     time_start = time_end
-    result= video_hand_tracker.track_frame(frame, current_frame_timestamp, False, fps)
+    result= video_hand_tracker.track_frame(frame, current_frame_timestamp, True, fps)
     cv2.imshow("Hand Tracker", frame)
     if cv2.waitKey(1) & 0xFF == 27:
         break

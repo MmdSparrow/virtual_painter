@@ -4,6 +4,26 @@ import mediapipe as mp
 from config import RESOURCE_PATH
 from mediapipe.tasks import python
 from mediapipe.tasks.python import vision
+from mediapipe.tasks.python.vision import drawing_utils
+from mediapipe.tasks.python.vision import drawing_styles
+
+
+# def draw_landmarks_on_image(rgb_image, detection_result):
+#   pose_landmarks_list = detection_result.pose_landmarks
+#   annotated_image = np.copy(rgb_image)
+
+#   pose_landmark_style = drawing_styles.get_default_pose_landmarks_style()
+#   pose_connection_style = drawing_utils.DrawingSpec(color=(0, 255, 0), thickness=2)
+
+#   for pose_landmarks in pose_landmarks_list:
+#     drawing_utils.draw_landmarks(
+#         image=annotated_image,
+#         landmark_list=pose_landmarks,
+#         connections=vision.PoseLandmarksConnections.POSE_LANDMARKS,
+#         landmark_drawing_spec=pose_landmark_style,
+#         connection_drawing_spec=pose_connection_style)
+
+#   return annotated_image
 
 
 class HandTracker:
@@ -43,7 +63,7 @@ class HandTracker:
             self.__draw_fps(frame, fps)
         if result.hand_landmarks:
             if draw_landamrks:
-                self.__draw_landmarks(result.hand_landmarks, frame, fps)
+                self.draw_landmarks_on_image(frame, result.hand_landmarks)
             return result.hand_landmarks
 
     def __draw_fps(self, frame, fps):
@@ -58,7 +78,24 @@ class HandTracker:
             lineType=cv2.LINE_AA,
         )
 
-    def __draw_landmarks(self, result_hand_landmark, frame, fps):
+    def draw_landmarks_on_image(self, rgb_image, resutl_hand_landmarks):
+        hand_landmark_style = drawing_styles.get_default_hand_landmarks_style()
+        hand_connection_style = drawing_utils.DrawingSpec(
+            color=(0, 255, 0),
+            thickness=2,
+            circle_radius=2,
+        )
+        for hand_landmark in resutl_hand_landmarks:
+            drawing_utils.draw_landmarks(
+                image=rgb_image,
+                landmark_list=hand_landmark,
+                connections=vision.HandLandmarksConnections.HAND_CONNECTIONS,
+                landmark_drawing_spec=hand_landmark_style,
+                connection_drawing_spec=hand_connection_style,
+                is_drawing_landmarks= True
+            )
+
+    def draw_landmarks_on_image_custom(self, frame, result_hand_landmark):
         HAND_CONNECTIONS = [
             (0, 1),
             (1, 2),
