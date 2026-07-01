@@ -1,29 +1,11 @@
 import cv2 as cv2
 import mediapipe as mp
 
-from config import RESOURCE_PATH
 from mediapipe.tasks import python
 from mediapipe.tasks.python import vision
 from mediapipe.tasks.python.vision import drawing_utils
 from mediapipe.tasks.python.vision import drawing_styles
-
-
-# def draw_landmarks_on_image(rgb_image, detection_result):
-#   pose_landmarks_list = detection_result.pose_landmarks
-#   annotated_image = np.copy(rgb_image)
-
-#   pose_landmark_style = drawing_styles.get_default_pose_landmarks_style()
-#   pose_connection_style = drawing_utils.DrawingSpec(color=(0, 255, 0), thickness=2)
-
-#   for pose_landmarks in pose_landmarks_list:
-#     drawing_utils.draw_landmarks(
-#         image=annotated_image,
-#         landmark_list=pose_landmarks,
-#         connections=vision.PoseLandmarksConnections.POSE_LANDMARKS,
-#         landmark_drawing_spec=pose_landmark_style,
-#         connection_drawing_spec=pose_connection_style)
-
-#   return annotated_image
+from common_configs import HAND_LANDMARK_MODEL_PATH
 
 
 class HandTracker:
@@ -32,7 +14,7 @@ class HandTracker:
         min_hand_detection_confidence=0.5,
         min_hand_presence_confidence=0.5,
         num_hands=1,
-        model_asset_path=RESOURCE_PATH,
+        model_asset_path=HAND_LANDMARK_MODEL_PATH,
     ):
         base_options = python.BaseOptions(
             model_asset_path=model_asset_path,  # load model from file
@@ -92,51 +74,27 @@ class HandTracker:
                 connections=vision.HandLandmarksConnections.HAND_CONNECTIONS,
                 landmark_drawing_spec=hand_landmark_style,
                 connection_drawing_spec=hand_connection_style,
-                is_drawing_landmarks= True
+                is_drawing_landmarks=True,
             )
 
-    def draw_landmarks_on_image_custom(self, frame, result_hand_landmark):
-        HAND_CONNECTIONS = [
-            (0, 1),
-            (1, 2),
-            (2, 3),
-            (3, 4),
-            (0, 5),
-            (5, 6),
-            (6, 7),
-            (7, 8),
-            (5, 9),
-            (9, 10),
-            (10, 11),
-            (11, 12),
-            (9, 13),
-            (13, 14),
-            (14, 15),
-            (15, 16),
-            (13, 17),
-            (17, 18),
-            (18, 19),
-            (19, 20),
-            (0, 17),
-        ]
-
-        h, w, _ = frame.shape
+    def draw_landmarks_on_image_custom(self, rgb_image, result_hand_landmark):
+        h, w, _ = rgb_image.shape
         for hand in result_hand_landmark:
-            for start, end in HAND_CONNECTIONS:
-                p1 = hand[start]
-                p2 = hand[end]
+            for hand_connection in vision.HandLandmarksConnections.HAND_CONNECTIONS:
+                p1 = hand[hand_connection.start]
+                p2 = hand[hand_connection.end]
 
                 x1, y1 = int(p1.x * w), int(p1.y * h)
                 x2, y2 = int(p2.x * w), int(p2.y * h)
 
-                cv2.line(frame, (x1, y1), (x2, y2), (255, 0, 0), 2)
+                cv2.line(rgb_image, (x1, y1), (x2, y2), (255, 0, 0), 2)
 
             for i, landmark in enumerate(hand):
                 x = int(landmark.x * w)
                 y = int(landmark.y * h)
 
                 cv2.circle(
-                    img=frame,
+                    img=rgb_image,
                     center=(x, y),
                     radius=5,
                     color=(0, 255, 0),
@@ -144,7 +102,7 @@ class HandTracker:
                 )
 
                 cv2.putText(
-                    img=frame,
+                    img=rgb_image,
                     text=str(i),
                     org=(x + 8, y - 8),
                     fontFace=cv2.FONT_HERSHEY_SIMPLEX,
