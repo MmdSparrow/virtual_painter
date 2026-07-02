@@ -1,8 +1,10 @@
 import os
 import cv2
 import time
+
 from datetime import datetime
 from hand_tracker import HandTracker
+
 from common_configs import RESULTS_PATH
 
 cap = cv2.VideoCapture(1)

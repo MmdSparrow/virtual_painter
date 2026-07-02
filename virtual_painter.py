@@ -9,6 +9,7 @@ from virtual_painter_utils import (
     index_and_middle_fingers_are_up,
     index_and_thumb_are_close,
 )
+
 from common_configs import VIRTUAL_PAINTER_NAVBARS_PATH, RESULTS_PATH
 from virtual_painter_configs import THICKNESS_EARASE, THICKNESS_PAINTER
 
