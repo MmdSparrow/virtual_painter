@@ -11,8 +11,8 @@ frame_width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
 frame_height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
 fourcc = cv2.VideoWriter_fourcc(*'mp4v')
 now = datetime.now()
-date_string = now.strftime("%Y-%m-%d %H:%M:%S")
-out = cv2.VideoWriter(os.path.join(RESULTS_PATH, 'hand_tracking', f'{date_string}.mp4'), fourcc, 20.0, (frame_width, frame_height))
+date_string = now.strftime("%Y-%m-%d_%H-%M-%S")
+out = cv2.VideoWriter(os.path.join(RESULTS_PATH, f'hand_tracking_{date_string}.mp4'), fourcc, 20.0, (frame_width, frame_height))
 
 time_previous = 0
 time_current = 0
