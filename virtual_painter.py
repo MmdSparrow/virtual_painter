@@ -64,12 +64,11 @@ while cap.isOpened():
     frame[0:current_navbar_h, 0:current_navbar_w] = current_navbar
     frame_h, frame_w, _ = frame.shape
 
-    # find hand landmarks
-    result = video_hand_tracker.track_frame(frame, current_frame_timestamp, False)
+    result = video_hand_tracker.track_frame(frame, current_frame_timestamp, True)
 
-    if result:
-        hand = result[0]
-        if index_and_middle_fingers_are_up(hand):
+    if result.hand_landmarks:
+        hand = result.hand_landmarks[0]
+        if index_and_middle_fingers_are_up(result.hand_world_landmarks[0]):
             x1, y1 = int(hand[8].x * frame_w), int(hand[8].y * frame_h)
             x2, y2 = int(hand[12].x * frame_w), int(hand[12].y * frame_h)
             cv2.rectangle(
@@ -98,7 +97,7 @@ while cap.isOpened():
                     selected_color = colors_list[3]
                     current_thickness = THICKNESS_EARASE
 
-        if index_and_thumb_are_close(hand):
+        if index_and_thumb_are_close(result.hand_world_landmarks[0]):
             x1, y1 = int(hand[4].x * frame_w), int(hand[4].y * frame_h)
             x2, y2 = int(hand[8].x * frame_w), int(hand[8].y * frame_h)
             x_center = int((x1 + x2) / 2)

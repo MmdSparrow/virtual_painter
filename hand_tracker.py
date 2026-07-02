@@ -43,10 +43,10 @@ class HandTracker:
         )
         if fps is not None:
             self.__draw_fps(frame, fps)
-        if result.hand_landmarks:
-            if draw_landamrks:
+        if draw_landamrks:
+            if result.hand_landmarks:
                 self.draw_landmarks_on_image(frame, result.hand_landmarks)
-            return result.hand_landmarks
+        return result
 
     def __draw_fps(self, frame, fps):
         cv2.putText(
