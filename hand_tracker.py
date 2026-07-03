@@ -33,15 +33,11 @@ class HandTracker:
         )
         self.landmarker_detector = vision.HandLandmarker.create_from_options(options)
 
-    def track_frame(
-        self, frame, current_frame_timestamp, draw_landamrks=False, fps=None
-    ):
+    def track_frame(self, frame, current_frame_timestamp, draw_landamrks=False, fps=None):
         rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
         mp_image = mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb)
 
-        result = self.landmarker_detector.detect_for_video(
-            mp_image, int(current_frame_timestamp)
-        )
+        result = self.landmarker_detector.detect_for_video(mp_image, int(current_frame_timestamp))
         if fps is not None:
             self.__draw_fps(frame, fps)
         if draw_landamrks:

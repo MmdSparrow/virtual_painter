@@ -3,11 +3,7 @@ import numpy as np
 
 def index_and_middle_fingers_are_up(one_hand_landmark):
     up_fingers_list = __up_fingers(one_hand_landmark)
-    if (
-        up_fingers_list[0]
-        and up_fingers_list[1]
-        and not (up_fingers_list[2] or up_fingers_list[3])
-    ):
+    if up_fingers_list[0] and up_fingers_list[1] and not (up_fingers_list[2] or up_fingers_list[3]):
         return True
     return False
 
